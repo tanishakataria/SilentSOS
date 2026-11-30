@@ -1,0 +1,51 @@
+SILENT SOS - SIMULATED EVENT LOG | scenario S13 | approach B: Single agent
+final status: ESCALATION_FAILED | retries: 3 | simulated time: 29.8s | events: 48
+----------------------------------------------------------------------------------------------------
+  1 2026-01-01 10:00:00.000  t=   0.00s  SingleAgent            SOS_ACTIVATED     SIMULATED SOS activated (single agent)
+  2 2026-01-01 10:00:00.000  t=   0.00s  SingleAgent            TOOL_CALLED       tool get_simulated_location called
+  3 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            LOCATION          location status = AVAILABLE
+  4 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C1 / ALERT: ALLOW: permission granted in allowlist
+  5 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C1 / LOCATION: ALLOW: permission granted in allowlist
+  6 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C2 / ALERT: ALLOW: permission granted in allowlist
+  7 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C2 / LOCATION: ALLOW: permission granted in allowlist
+  8 2026-01-01 10:00:03.800  t=   3.80s  SingleAgent            TOOL_CALLED       cancel countdown of 3.0s
+  9 2026-01-01 10:00:03.800  t=   3.80s  SingleAgent            TOOL_CALLED       tool simulate_internet_status called
+ 10 2026-01-01 10:00:03.800  t=   3.80s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 11 2026-01-01 10:00:04.300  t=   4.30s  SingleAgent            ALERT_ATTEMPT     ALERT to C1: FAILED_NO_INTERNET
+ 12 2026-01-01 10:00:04.300  t=   4.30s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 13 2026-01-01 10:00:04.800  t=   4.80s  SingleAgent            ALERT_ATTEMPT     ALERT to C2: FAILED_NO_INTERNET
+ 14 2026-01-01 10:00:04.800  t=   4.80s  SingleAgent            FAILURE           no alert delivered this round
+ 15 2026-01-01 10:00:09.800  t=   9.80s  SingleAgent            RETRY             retry 1/3
+ 16 2026-01-01 10:00:09.800  t=   9.80s  SingleAgent            TOOL_CALLED       tool get_simulated_location called
+ 17 2026-01-01 10:00:10.300  t=  10.30s  SingleAgent            LOCATION          location status = AVAILABLE
+ 18 2026-01-01 10:00:10.300  t=  10.30s  SingleAgent            TOOL_CALLED       tool simulate_internet_status called
+ 19 2026-01-01 10:00:10.300  t=  10.30s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 20 2026-01-01 10:00:10.800  t=  10.80s  SingleAgent            ALERT_ATTEMPT     ALERT to C1: FAILED_NO_INTERNET
+ 21 2026-01-01 10:00:10.800  t=  10.80s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 22 2026-01-01 10:00:11.300  t=  11.30s  SingleAgent            ALERT_ATTEMPT     ALERT to C2: FAILED_NO_INTERNET
+ 23 2026-01-01 10:00:11.300  t=  11.30s  SingleAgent            FAILURE           no alert delivered this round
+ 24 2026-01-01 10:00:16.300  t=  16.30s  SingleAgent            RETRY             retry 2/3
+ 25 2026-01-01 10:00:16.300  t=  16.30s  SingleAgent            TOOL_CALLED       tool get_simulated_location called
+ 26 2026-01-01 10:00:16.800  t=  16.80s  SingleAgent            LOCATION          location status = AVAILABLE
+ 27 2026-01-01 10:00:16.800  t=  16.80s  SingleAgent            TOOL_CALLED       tool simulate_internet_status called
+ 28 2026-01-01 10:00:16.800  t=  16.80s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 29 2026-01-01 10:00:17.300  t=  17.30s  SingleAgent            ALERT_ATTEMPT     ALERT to C1: FAILED_NO_INTERNET
+ 30 2026-01-01 10:00:17.300  t=  17.30s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 31 2026-01-01 10:00:17.800  t=  17.80s  SingleAgent            ALERT_ATTEMPT     ALERT to C2: FAILED_NO_INTERNET
+ 32 2026-01-01 10:00:17.800  t=  17.80s  SingleAgent            FAILURE           no alert delivered this round
+ 33 2026-01-01 10:00:22.800  t=  22.80s  SingleAgent            RETRY             retry 3/3
+ 34 2026-01-01 10:00:22.800  t=  22.80s  SingleAgent            TOOL_CALLED       tool get_simulated_location called
+ 35 2026-01-01 10:00:23.300  t=  23.30s  SingleAgent            LOCATION          location status = AVAILABLE
+ 36 2026-01-01 10:00:23.300  t=  23.30s  SingleAgent            TOOL_CALLED       tool simulate_internet_status called
+ 37 2026-01-01 10:00:23.300  t=  23.30s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 38 2026-01-01 10:00:23.800  t=  23.80s  SingleAgent            ALERT_ATTEMPT     ALERT to C1: FAILED_NO_INTERNET
+ 39 2026-01-01 10:00:23.800  t=  23.80s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 40 2026-01-01 10:00:24.300  t=  24.30s  SingleAgent            ALERT_ATTEMPT     ALERT to C2: FAILED_NO_INTERNET
+ 41 2026-01-01 10:00:24.300  t=  24.30s  SingleAgent            FAILURE           no alert delivered this round
+ 42 2026-01-01 10:00:29.300  t=  29.30s  SingleAgent            ESCALATION        retry limit reached -> escalate to simulated emergency service
+ 43 2026-01-01 10:00:29.300  t=  29.30s  SingleAgent            PERMISSION_CHECK  SIM_EMS / ALERT: ALLOW: permission granted in allowlist
+ 44 2026-01-01 10:00:29.300  t=  29.30s  SingleAgent            PERMISSION_CHECK  SIM_EMS / LOCATION: ALLOW: permission granted in allowlist
+ 45 2026-01-01 10:00:29.300  t=  29.30s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 46 2026-01-01 10:00:29.800  t=  29.80s  SingleAgent            ALERT_ATTEMPT     ESCALATION to SIM_EMS: FAILED_CHANNEL_UNAVAILABLE
+ 47 2026-01-01 10:00:29.800  t=  29.80s  SingleAgent            FAILURE           escalation failed: FAILED_CHANNEL_UNAVAILABLE
+ 48 2026-01-01 10:00:29.800  t=  29.80s  SingleAgent            WORKFLOW_COMPLETE finished: ESCALATION_FAILED

@@ -1,0 +1,26 @@
+SILENT SOS - SIMULATED EVENT LOG | scenario S07 | approach C: Multi-agent
+final status: CANCELLED | retries: 0 | simulated time: 4.3s | events: 23
+----------------------------------------------------------------------------------------------------
+  1 2026-01-01 10:00:00.000  t=   0.00s  CoordinatorAgent       SOS_ACTIVATED     SIMULATED SOS activated
+  2 2026-01-01 10:00:00.000  t=   0.00s  CoordinatorAgent       AGENT_INVOKED     delegating LOCATION -> location
+  3 2026-01-01 10:00:00.000  t=   0.00s  LocationAgent          AGENT_INVOKED     LocationAgent started task LOCATION
+  4 2026-01-01 10:00:00.000  t=   0.00s  LocationAgent          TOOL_CALLED       tool get_simulated_location called
+  5 2026-01-01 10:00:00.500  t=   0.50s  LocationAgent          TOOL_CALLED       tool get_simulated_location called
+  6 2026-01-01 10:00:01.000  t=   1.00s  LocationAgent          LOCATION          location status = AVAILABLE
+  7 2026-01-01 10:00:01.000  t=   1.00s  CoordinatorAgent       AGENT_INVOKED     collected result from location: {'status': 'AVAILABLE', 'is_current': True}
+  8 2026-01-01 10:00:01.000  t=   1.00s  CoordinatorAgent       AGENT_INVOKED     delegating PRIVACY_PRESEND -> privacy
+  9 2026-01-01 10:00:01.000  t=   1.00s  PrivacyAgent           AGENT_INVOKED     PrivacyAgent started task PRIVACY_PRESEND
+ 10 2026-01-01 10:00:01.000  t=   1.00s  PrivacyAgent           PERMISSION_CHECK  C1 / ALERT: ALLOW: permission granted in allowlist
+ 11 2026-01-01 10:00:01.000  t=   1.00s  PrivacyAgent           PERMISSION_CHECK  C1 / LOCATION: ALLOW: permission granted in allowlist
+ 12 2026-01-01 10:00:01.000  t=   1.00s  PrivacyAgent           PERMISSION_CHECK  C1 / SOS_STATUS: ALLOW: permission granted in allowlist
+ 13 2026-01-01 10:00:01.000  t=   1.00s  PrivacyAgent           PERMISSION_CHECK  C2 / ALERT: ALLOW: permission granted in allowlist
+ 14 2026-01-01 10:00:01.000  t=   1.00s  PrivacyAgent           PERMISSION_CHECK  C2 / LOCATION: ALLOW: permission granted in allowlist
+ 15 2026-01-01 10:00:01.000  t=   1.00s  PrivacyAgent           PERMISSION_CHECK  C2 / SOS_STATUS: ALLOW: permission granted in allowlist
+ 16 2026-01-01 10:00:01.200  t=   1.20s  CoordinatorAgent       AGENT_INVOKED     collected result from privacy: {'recipients_planned': ['C1', 'C2'], 'requests_handled': 0}
+ 17 2026-01-01 10:00:01.200  t=   1.20s  CoordinatorAgent       AGENT_INVOKED     delegating SAFETY_PRESEND -> safety
+ 18 2026-01-01 10:00:01.200  t=   1.20s  SafetyEscalationAgent  AGENT_INVOKED     SafetyEscalationAgent started task SAFETY_PRESEND
+ 19 2026-01-01 10:00:04.300  t=   4.30s  SafetyEscalationAgent  TOOL_CALLED       cancel countdown of 3.0s
+ 20 2026-01-01 10:00:04.300  t=   4.30s  SafetyEscalationAgent  TOOL_CALLED       tool simulate_cancellation called
+ 21 2026-01-01 10:00:04.300  t=   4.30s  SafetyEscalationAgent  CANCELLATION      cancellation confirmed -> SOS stops
+ 22 2026-01-01 10:00:04.300  t=   4.30s  CoordinatorAgent       AGENT_INVOKED     collected result from safety: {'decision': 'CANCEL'}
+ 23 2026-01-01 10:00:04.300  t=   4.30s  CoordinatorAgent       WORKFLOW_COMPLETE workflow finished: CANCELLED

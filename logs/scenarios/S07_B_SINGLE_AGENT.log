@@ -1,0 +1,14 @@
+SILENT SOS - SIMULATED EVENT LOG | scenario S07 | approach B: Single agent
+final status: CANCELLED | retries: 0 | simulated time: 3.8s | events: 11
+----------------------------------------------------------------------------------------------------
+  1 2026-01-01 10:00:00.000  t=   0.00s  SingleAgent            SOS_ACTIVATED     SIMULATED SOS activated (single agent)
+  2 2026-01-01 10:00:00.000  t=   0.00s  SingleAgent            TOOL_CALLED       tool get_simulated_location called
+  3 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            LOCATION          location status = AVAILABLE
+  4 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C1 / ALERT: ALLOW: permission granted in allowlist
+  5 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C1 / LOCATION: ALLOW: permission granted in allowlist
+  6 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C2 / ALERT: ALLOW: permission granted in allowlist
+  7 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C2 / LOCATION: ALLOW: permission granted in allowlist
+  8 2026-01-01 10:00:03.800  t=   3.80s  SingleAgent            TOOL_CALLED       cancel countdown of 3.0s
+  9 2026-01-01 10:00:03.800  t=   3.80s  SingleAgent            TOOL_CALLED       tool simulate_cancellation called
+ 10 2026-01-01 10:00:03.800  t=   3.80s  SingleAgent            CANCELLATION      cancellation confirmed
+ 11 2026-01-01 10:00:03.800  t=   3.80s  SingleAgent            WORKFLOW_COMPLETE finished: CANCELLED

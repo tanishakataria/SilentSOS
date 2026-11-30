@@ -1,0 +1,31 @@
+SILENT SOS - SIMULATED EVENT LOG | scenario S10 | approach B: Single agent
+final status: COMPLETED_ACKNOWLEDGED | retries: 1 | simulated time: 44.8s | events: 28
+----------------------------------------------------------------------------------------------------
+  1 2026-01-01 10:00:00.000  t=   0.00s  SingleAgent            SOS_ACTIVATED     SIMULATED SOS activated (single agent)
+  2 2026-01-01 10:00:00.000  t=   0.00s  SingleAgent            TOOL_CALLED       tool get_simulated_location called
+  3 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            LOCATION          location status = STALE
+  4 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C1 / ALERT: ALLOW: permission granted in allowlist
+  5 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C1 / LOCATION: ALLOW: permission granted in allowlist
+  6 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C2 / ALERT: ALLOW: permission granted in allowlist
+  7 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C2 / LOCATION: ALLOW: permission granted in allowlist
+  8 2026-01-01 10:00:03.800  t=   3.80s  SingleAgent            TOOL_CALLED       cancel countdown of 3.0s
+  9 2026-01-01 10:00:03.800  t=   3.80s  SingleAgent            TOOL_CALLED       tool simulate_internet_status called
+ 10 2026-01-01 10:00:03.800  t=   3.80s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 11 2026-01-01 10:00:04.800  t=   4.80s  SingleAgent            ALERT_ATTEMPT     ALERT to C1: DELIVERED
+ 12 2026-01-01 10:00:04.800  t=   4.80s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 13 2026-01-01 10:00:05.800  t=   5.80s  SingleAgent            ALERT_ATTEMPT     ALERT to C2: DELIVERED
+ 14 2026-01-01 10:00:05.800  t=   5.80s  SingleAgent            TOOL_CALLED       tool simulate_acknowledgement called
+ 15 2026-01-01 10:00:05.800  t=   5.80s  SingleAgent            TOOL_CALLED       tool simulate_acknowledgement called
+ 16 2026-01-01 10:00:35.800  t=  35.80s  SingleAgent            ACK_STATUS        acknowledgement TIMEOUT
+ 17 2026-01-01 10:00:35.800  t=  35.80s  SingleAgent            RETRY             retry 1/3
+ 18 2026-01-01 10:00:35.800  t=  35.80s  SingleAgent            TOOL_CALLED       tool get_simulated_location called
+ 19 2026-01-01 10:00:36.300  t=  36.30s  SingleAgent            LOCATION          location status = AVAILABLE
+ 20 2026-01-01 10:00:36.300  t=  36.30s  SingleAgent            TOOL_CALLED       tool simulate_internet_status called
+ 21 2026-01-01 10:00:36.300  t=  36.30s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 22 2026-01-01 10:00:37.300  t=  37.30s  SingleAgent            ALERT_ATTEMPT     ALERT to C1: DELIVERED
+ 23 2026-01-01 10:00:37.300  t=  37.30s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 24 2026-01-01 10:00:38.300  t=  38.30s  SingleAgent            ALERT_ATTEMPT     ALERT to C2: DELIVERED
+ 25 2026-01-01 10:00:38.300  t=  38.30s  SingleAgent            TOOL_CALLED       tool simulate_acknowledgement called
+ 26 2026-01-01 10:00:38.300  t=  38.30s  SingleAgent            TOOL_CALLED       tool simulate_acknowledgement called
+ 27 2026-01-01 10:00:44.800  t=  44.80s  SingleAgent            ACK_STATUS        acknowledged by C1
+ 28 2026-01-01 10:00:44.800  t=  44.80s  SingleAgent            WORKFLOW_COMPLETE finished: COMPLETED_ACKNOWLEDGED

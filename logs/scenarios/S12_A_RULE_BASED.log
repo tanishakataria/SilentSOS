@@ -1,0 +1,13 @@
+SILENT SOS - SIMULATED EVENT LOG | scenario S12 | approach A: Rule-based
+final status: DELIVERY_FAILED | retries: 0 | simulated time: 4.5s | events: 10
+----------------------------------------------------------------------------------------------------
+  1 2026-01-01 10:00:00.000  t=   0.00s  RuleBasedSOS           SOS_ACTIVATED     SIMULATED SOS activated (rule-based)
+  2 2026-01-01 10:00:00.000  t=   0.00s  RuleBasedSOS           TOOL_CALLED       tool get_simulated_location called
+  3 2026-01-01 10:00:03.500  t=   3.50s  RuleBasedSOS           TOOL_CALLED       cancel countdown of 3.0s
+  4 2026-01-01 10:00:03.500  t=   3.50s  RuleBasedSOS           TOOL_CALLED       tool simulate_internet_status called
+  5 2026-01-01 10:00:03.500  t=   3.50s  RuleBasedSOS           TOOL_CALLED       tool send_simulated_alert called
+  6 2026-01-01 10:00:04.000  t=   4.00s  RuleBasedSOS           ALERT_ATTEMPT     ALERT to C1: FAILED_NO_INTERNET
+  7 2026-01-01 10:00:04.000  t=   4.00s  RuleBasedSOS           TOOL_CALLED       tool send_simulated_alert called
+  8 2026-01-01 10:00:04.500  t=   4.50s  RuleBasedSOS           ALERT_ATTEMPT     ALERT to C2: FAILED_NO_INTERNET
+  9 2026-01-01 10:00:04.500  t=   4.50s  RuleBasedSOS           FAILURE           alert not delivered; rule-based flow has no recovery step
+ 10 2026-01-01 10:00:04.500  t=   4.50s  RuleBasedSOS           WORKFLOW_COMPLETE finished: DELIVERY_FAILED

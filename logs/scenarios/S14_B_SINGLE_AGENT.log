@@ -1,0 +1,26 @@
+SILENT SOS - SIMULATED EVENT LOG | scenario S14 | approach B: Single agent
+final status: CANCELLED | retries: 0 | simulated time: 12.0s | events: 23
+----------------------------------------------------------------------------------------------------
+  1 2026-01-01 10:00:00.000  t=   0.00s  SingleAgent            SOS_ACTIVATED     SIMULATED SOS activated (single agent)
+  2 2026-01-01 10:00:00.000  t=   0.00s  SingleAgent            TOOL_CALLED       tool get_simulated_location called
+  3 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            LOCATION          location status = AVAILABLE
+  4 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C1 / ALERT: ALLOW: permission granted in allowlist
+  5 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C1 / LOCATION: ALLOW: permission granted in allowlist
+  6 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C2 / ALERT: ALLOW: permission granted in allowlist
+  7 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C2 / LOCATION: ALLOW: permission granted in allowlist
+  8 2026-01-01 10:00:03.800  t=   3.80s  SingleAgent            TOOL_CALLED       cancel countdown of 3.0s
+  9 2026-01-01 10:00:03.800  t=   3.80s  SingleAgent            TOOL_CALLED       tool simulate_internet_status called
+ 10 2026-01-01 10:00:03.800  t=   3.80s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 11 2026-01-01 10:00:04.800  t=   4.80s  SingleAgent            ALERT_ATTEMPT     ALERT to C1: DELIVERED
+ 12 2026-01-01 10:00:04.800  t=   4.80s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 13 2026-01-01 10:00:05.800  t=   5.80s  SingleAgent            ALERT_ATTEMPT     ALERT to C2: DELIVERED
+ 14 2026-01-01 10:00:05.800  t=   5.80s  SingleAgent            TOOL_CALLED       tool simulate_acknowledgement called
+ 15 2026-01-01 10:00:05.800  t=   5.80s  SingleAgent            TOOL_CALLED       tool simulate_acknowledgement called
+ 16 2026-01-01 10:00:05.800  t=   5.80s  SingleAgent            TOOL_CALLED       tool simulate_cancellation called
+ 17 2026-01-01 10:00:10.000  t=  10.00s  SingleAgent            CANCELLATION      cancellation confirmed
+ 18 2026-01-01 10:00:10.000  t=  10.00s  SingleAgent            TOOL_CALLED       tool simulate_internet_status called
+ 19 2026-01-01 10:00:10.000  t=  10.00s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 20 2026-01-01 10:00:11.000  t=  11.00s  SingleAgent            ALERT_ATTEMPT     CANCEL_NOTICE to C1: DELIVERED
+ 21 2026-01-01 10:00:11.000  t=  11.00s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 22 2026-01-01 10:00:12.000  t=  12.00s  SingleAgent            ALERT_ATTEMPT     CANCEL_NOTICE to C2: DELIVERED
+ 23 2026-01-01 10:00:12.000  t=  12.00s  SingleAgent            WORKFLOW_COMPLETE finished: CANCELLED

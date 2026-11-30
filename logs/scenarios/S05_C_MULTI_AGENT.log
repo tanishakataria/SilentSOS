@@ -1,0 +1,39 @@
+SILENT SOS - SIMULATED EVENT LOG | scenario S05 | approach C: Multi-agent
+final status: COMPLETED_ACKNOWLEDGED | retries: 0 | simulated time: 13.3s | events: 36
+----------------------------------------------------------------------------------------------------
+  1 2026-01-01 10:00:00.000  t=   0.00s  CoordinatorAgent       SOS_ACTIVATED     SIMULATED SOS activated
+  2 2026-01-01 10:00:00.000  t=   0.00s  CoordinatorAgent       AGENT_INVOKED     delegating LOCATION -> location
+  3 2026-01-01 10:00:00.000  t=   0.00s  LocationAgent          AGENT_INVOKED     LocationAgent started task LOCATION
+  4 2026-01-01 10:00:00.000  t=   0.00s  LocationAgent          TOOL_CALLED       tool get_simulated_location called
+  5 2026-01-01 10:00:00.500  t=   0.50s  LocationAgent          TOOL_CALLED       tool get_simulated_location called
+  6 2026-01-01 10:00:01.000  t=   1.00s  LocationAgent          LOCATION          location status = UNAVAILABLE
+  7 2026-01-01 10:00:01.000  t=   1.00s  CoordinatorAgent       AGENT_INVOKED     collected result from location: {'status': 'UNAVAILABLE', 'is_current': False}
+  8 2026-01-01 10:00:01.000  t=   1.00s  CoordinatorAgent       AGENT_INVOKED     delegating PRIVACY_PRESEND -> privacy
+  9 2026-01-01 10:00:01.000  t=   1.00s  PrivacyAgent           AGENT_INVOKED     PrivacyAgent started task PRIVACY_PRESEND
+ 10 2026-01-01 10:00:01.000  t=   1.00s  PrivacyAgent           PERMISSION_CHECK  C1 / ALERT: ALLOW: permission granted in allowlist
+ 11 2026-01-01 10:00:01.000  t=   1.00s  PrivacyAgent           PERMISSION_CHECK  C1 / LOCATION: ALLOW: permission granted in allowlist
+ 12 2026-01-01 10:00:01.000  t=   1.00s  PrivacyAgent           PERMISSION_CHECK  C1 / SOS_STATUS: ALLOW: permission granted in allowlist
+ 13 2026-01-01 10:00:01.000  t=   1.00s  PrivacyAgent           PERMISSION_CHECK  C2 / ALERT: ALLOW: permission granted in allowlist
+ 14 2026-01-01 10:00:01.000  t=   1.00s  PrivacyAgent           PERMISSION_CHECK  C2 / LOCATION: ALLOW: permission granted in allowlist
+ 15 2026-01-01 10:00:01.000  t=   1.00s  PrivacyAgent           PERMISSION_CHECK  C2 / SOS_STATUS: ALLOW: permission granted in allowlist
+ 16 2026-01-01 10:00:01.200  t=   1.20s  CoordinatorAgent       AGENT_INVOKED     collected result from privacy: {'recipients_planned': ['C1', 'C2'], 'requests_handled': 0}
+ 17 2026-01-01 10:00:01.200  t=   1.20s  CoordinatorAgent       AGENT_INVOKED     delegating SAFETY_PRESEND -> safety
+ 18 2026-01-01 10:00:01.200  t=   1.20s  SafetyEscalationAgent  AGENT_INVOKED     SafetyEscalationAgent started task SAFETY_PRESEND
+ 19 2026-01-01 10:00:04.300  t=   4.30s  SafetyEscalationAgent  TOOL_CALLED       cancel countdown of 3.0s
+ 20 2026-01-01 10:00:04.300  t=   4.30s  CoordinatorAgent       AGENT_INVOKED     collected result from safety: {'decision': 'PROCEED'}
+ 21 2026-01-01 10:00:04.300  t=   4.30s  CoordinatorAgent       AGENT_INVOKED     delegating SEND -> communication
+ 22 2026-01-01 10:00:04.300  t=   4.30s  CommunicationAgent     AGENT_INVOKED     CommunicationAgent started task SEND
+ 23 2026-01-01 10:00:04.300  t=   4.30s  CommunicationAgent     TOOL_CALLED       tool simulate_internet_status called
+ 24 2026-01-01 10:00:04.300  t=   4.30s  CommunicationAgent     TOOL_CALLED       tool send_simulated_alert called
+ 25 2026-01-01 10:00:05.300  t=   5.30s  CommunicationAgent     ALERT_ATTEMPT     ALERT to C1: DELIVERED
+ 26 2026-01-01 10:00:05.300  t=   5.30s  CommunicationAgent     TOOL_CALLED       tool send_simulated_alert called
+ 27 2026-01-01 10:00:06.300  t=   6.30s  CommunicationAgent     ALERT_ATTEMPT     ALERT to C2: DELIVERED
+ 28 2026-01-01 10:00:06.300  t=   6.30s  CommunicationAgent     TOOL_CALLED       tool simulate_acknowledgement called
+ 29 2026-01-01 10:00:06.300  t=   6.30s  CommunicationAgent     TOOL_CALLED       tool simulate_acknowledgement called
+ 30 2026-01-01 10:00:06.300  t=   6.30s  CommunicationAgent     ACK_STATUS        waiting until t=36.3s; acknowledgement expected: True
+ 31 2026-01-01 10:00:06.300  t=   6.30s  CoordinatorAgent       AGENT_INVOKED     collected result from communication: {'delivered_any': True, 'attempt': 1, 'ack_candidate_contact': 'C1'}
+ 32 2026-01-01 10:00:06.300  t=   6.30s  CoordinatorAgent       AGENT_INVOKED     delegating SAFETY_EVAL -> safety
+ 33 2026-01-01 10:00:06.300  t=   6.30s  SafetyEscalationAgent  AGENT_INVOKED     SafetyEscalationAgent started task SAFETY_EVAL
+ 34 2026-01-01 10:00:13.300  t=  13.30s  SafetyEscalationAgent  ACK_STATUS        acknowledgement received from C1
+ 35 2026-01-01 10:00:13.300  t=  13.30s  CoordinatorAgent       AGENT_INVOKED     collected result from safety: {'decision': 'ACK'}
+ 36 2026-01-01 10:00:13.300  t=  13.30s  CoordinatorAgent       WORKFLOW_COMPLETE workflow finished: COMPLETED_ACKNOWLEDGED

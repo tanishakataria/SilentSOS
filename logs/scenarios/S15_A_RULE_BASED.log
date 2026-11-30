@@ -1,0 +1,8 @@
+SILENT SOS - SIMULATED EVENT LOG | scenario S15 | approach A: Rule-based
+final status: CANCELLED | retries: 0 | simulated time: 3.5s | events: 5
+----------------------------------------------------------------------------------------------------
+  1 2026-01-01 10:00:00.000  t=   0.00s  RuleBasedSOS           SOS_ACTIVATED     SIMULATED SOS activated (rule-based)
+  2 2026-01-01 10:00:00.000  t=   0.00s  RuleBasedSOS           TOOL_CALLED       tool get_simulated_location called
+  3 2026-01-01 10:00:03.500  t=   3.50s  RuleBasedSOS           TOOL_CALLED       cancel countdown of 3.0s
+  4 2026-01-01 10:00:03.500  t=   3.50s  RuleBasedSOS           CANCELLATION      cancel tapped before sending -> SOS stopped
+  5 2026-01-01 10:00:03.500  t=   3.50s  RuleBasedSOS           WORKFLOW_COMPLETE finished: CANCELLED

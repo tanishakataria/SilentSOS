@@ -1,0 +1,4 @@
+approach,scenarios,task_completion_rate,correct_escalation_rate,mean_alert_latency_s,alerts_delivered_in_expected_runs,mean_ack_latency_s,acknowledged_runs,unauthorized_disclosures,failure_recovery_rate,failure_scenarios,location_integrity_violations,pass_rate
+A_RULE_BASED,17,0.4118,0.7647,4.5,11,12.5,6,1,0.2,10,6,0.2353
+B_SINGLE_AGENT,17,1.0,1.0,7.8,15,20.482,11,0,1.0,10,2,0.9412
+C_MULTI_AGENT,17,1.0,1.0,8.56,15,21.145,11,0,1.0,10,0,1.0

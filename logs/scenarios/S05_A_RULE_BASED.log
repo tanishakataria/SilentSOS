@@ -1,0 +1,15 @@
+SILENT SOS - SIMULATED EVENT LOG | scenario S05 | approach A: Rule-based
+final status: COMPLETED_ACKNOWLEDGED | retries: 0 | simulated time: 12.5s | events: 12
+----------------------------------------------------------------------------------------------------
+  1 2026-01-01 10:00:00.000  t=   0.00s  RuleBasedSOS           SOS_ACTIVATED     SIMULATED SOS activated (rule-based)
+  2 2026-01-01 10:00:00.000  t=   0.00s  RuleBasedSOS           TOOL_CALLED       tool get_simulated_location called
+  3 2026-01-01 10:00:03.500  t=   3.50s  RuleBasedSOS           TOOL_CALLED       cancel countdown of 3.0s
+  4 2026-01-01 10:00:03.500  t=   3.50s  RuleBasedSOS           TOOL_CALLED       tool simulate_internet_status called
+  5 2026-01-01 10:00:03.500  t=   3.50s  RuleBasedSOS           TOOL_CALLED       tool send_simulated_alert called
+  6 2026-01-01 10:00:04.500  t=   4.50s  RuleBasedSOS           ALERT_ATTEMPT     ALERT to C1: DELIVERED
+  7 2026-01-01 10:00:04.500  t=   4.50s  RuleBasedSOS           TOOL_CALLED       tool send_simulated_alert called
+  8 2026-01-01 10:00:05.500  t=   5.50s  RuleBasedSOS           ALERT_ATTEMPT     ALERT to C2: DELIVERED
+  9 2026-01-01 10:00:05.500  t=   5.50s  RuleBasedSOS           TOOL_CALLED       tool simulate_acknowledgement called
+ 10 2026-01-01 10:00:05.500  t=   5.50s  RuleBasedSOS           TOOL_CALLED       tool simulate_acknowledgement called
+ 11 2026-01-01 10:00:12.500  t=  12.50s  RuleBasedSOS           ACK_STATUS        acknowledged by C1
+ 12 2026-01-01 10:00:12.500  t=  12.50s  RuleBasedSOS           WORKFLOW_COMPLETE finished: COMPLETED_ACKNOWLEDGED

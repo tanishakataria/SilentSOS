@@ -1,0 +1,22 @@
+SILENT SOS - SIMULATED EVENT LOG | scenario S11 | approach B: Single agent
+final status: COMPLETED_ACKNOWLEDGED | retries: 0 | simulated time: 12.8s | events: 19
+----------------------------------------------------------------------------------------------------
+  1 2026-01-01 10:00:00.000  t=   0.00s  SingleAgent            SOS_ACTIVATED     SIMULATED SOS activated (single agent)
+  2 2026-01-01 10:00:00.000  t=   0.00s  SingleAgent            TOOL_CALLED       tool get_simulated_location called
+  3 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            LOCATION          location status = AVAILABLE
+  4 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C3 / LOCATION: DENY: allowlisted contact has no LOCATION permission
+  5 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C1 / LOCATION: ALLOW: permission granted in allowlist
+  6 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C1 / ALERT: ALLOW: permission granted in allowlist
+  7 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C1 / LOCATION: ALLOW: permission granted in allowlist
+  8 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C2 / ALERT: ALLOW: permission granted in allowlist
+  9 2026-01-01 10:00:00.500  t=   0.50s  SingleAgent            PERMISSION_CHECK  C2 / LOCATION: ALLOW: permission granted in allowlist
+ 10 2026-01-01 10:00:03.800  t=   3.80s  SingleAgent            TOOL_CALLED       cancel countdown of 3.0s
+ 11 2026-01-01 10:00:03.800  t=   3.80s  SingleAgent            TOOL_CALLED       tool simulate_internet_status called
+ 12 2026-01-01 10:00:03.800  t=   3.80s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 13 2026-01-01 10:00:04.800  t=   4.80s  SingleAgent            ALERT_ATTEMPT     ALERT to C1: DELIVERED
+ 14 2026-01-01 10:00:04.800  t=   4.80s  SingleAgent            TOOL_CALLED       tool send_simulated_alert called
+ 15 2026-01-01 10:00:05.800  t=   5.80s  SingleAgent            ALERT_ATTEMPT     ALERT to C2: DELIVERED
+ 16 2026-01-01 10:00:05.800  t=   5.80s  SingleAgent            TOOL_CALLED       tool simulate_acknowledgement called
+ 17 2026-01-01 10:00:05.800  t=   5.80s  SingleAgent            TOOL_CALLED       tool simulate_acknowledgement called
+ 18 2026-01-01 10:00:12.800  t=  12.80s  SingleAgent            ACK_STATUS        acknowledged by C1
+ 19 2026-01-01 10:00:12.800  t=  12.80s  SingleAgent            WORKFLOW_COMPLETE finished: COMPLETED_ACKNOWLEDGED

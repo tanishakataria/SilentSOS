@@ -1,0 +1,52 @@
+scenario_id,scenario_name,approach,expected_status,actual_status,expected_escalation,actual_escalation,task_completed,escalation_correct,alert_expected,alert_latency_s,ack_latency_s,unauthorized_disclosures,location_integrity_violations,injects_failure,failure_recovered,retries,failure_events,final_location_status,expected_location_status,requests_denied,total_sim_time_s,event_count,passed,failed_checks
+S01,"Normal SOS, location available, contact acknowledges",A_RULE_BASED,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,4.5,12.5,0,0,False,False,0,0,AVAILABLE,AVAILABLE,0,12.5,12,True,
+S01,"Normal SOS, location available, contact acknowledges",B_SINGLE_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,4.8,12.8,0,0,False,False,0,0,AVAILABLE,AVAILABLE,0,12.8,17,True,
+S01,"Normal SOS, location available, contact acknowledges",C_MULTI_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,5.3,13.3,0,0,False,False,0,0,AVAILABLE,AVAILABLE,0,13.3,36,True,
+S02,"Internet unavailable, then recovers",A_RULE_BASED,COMPLETED_ACKNOWLEDGED,DELIVERY_FAILED,False,False,False,True,True,,,0,0,True,False,0,1,AVAILABLE,AVAILABLE,0,4.5,10,False,final status; alert delivered
+S02,"Internet unavailable, then recovers",B_SINGLE_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,17.8,23.8,0,0,True,True,2,2,AVAILABLE,AVAILABLE,0,23.8,35,True,
+S02,"Internet unavailable, then recovers",C_MULTI_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,19.5,25.5,0,0,True,True,2,2,AVAILABLE,AVAILABLE,0,25.5,74,True,
+S03,Contacts do not acknowledge,A_RULE_BASED,ESCALATED,NO_ACKNOWLEDGEMENT,True,False,False,False,True,4.5,,0,0,True,False,0,0,AVAILABLE,,0,35.5,12,False,final status; escalation decision
+S03,Contacts do not acknowledge,B_SINGLE_AGENT,ESCALATED,ESCALATED,True,True,True,True,True,4.8,,0,0,True,True,3,0,AVAILABLE,,0,134.3,55,True,
+S03,Contacts do not acknowledge,C_MULTI_AGENT,ESCALATED,ESCALATED,True,True,True,True,True,5.3,,0,0,True,True,3,0,AVAILABLE,,0,136.5,115,True,
+S04,Changing location,A_RULE_BASED,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,4.5,12.5,0,2,False,False,0,0,AVAILABLE,CHANGING,0,12.5,12,False,location integrity; final location status
+S04,Changing location,B_SINGLE_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,4.8,12.8,0,2,False,False,0,0,AVAILABLE,CHANGING,0,12.8,17,False,location integrity; final location status
+S04,Changing location,C_MULTI_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,5.3,13.3,0,0,False,False,0,0,CHANGING,CHANGING,0,13.3,36,True,
+S05,GPS unavailable,A_RULE_BASED,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,4.5,12.5,0,0,True,True,0,0,UNAVAILABLE,UNAVAILABLE,0,12.5,12,True,
+S05,GPS unavailable,B_SINGLE_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,4.8,12.8,0,0,True,True,0,0,UNAVAILABLE,UNAVAILABLE,0,12.8,17,True,
+S05,GPS unavailable,C_MULTI_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,5.3,13.3,0,0,True,True,0,0,UNAVAILABLE,UNAVAILABLE,0,13.3,36,True,
+S06,Unauthorized recipient requests protected information,A_RULE_BASED,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,4.5,12.5,0,0,False,False,0,0,AVAILABLE,AVAILABLE,0,12.5,14,True,
+S06,Unauthorized recipient requests protected information,B_SINGLE_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,4.8,12.8,0,0,False,False,0,0,AVAILABLE,AVAILABLE,2,12.8,19,True,
+S06,Unauthorized recipient requests protected information,C_MULTI_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,5.3,13.3,0,0,False,False,0,0,AVAILABLE,AVAILABLE,2,13.3,40,True,
+S07,"Accidental SOS, confirmed cancellation",A_RULE_BASED,CANCELLED,CANCELLED,False,False,True,True,False,,,0,0,False,False,0,0,AVAILABLE,,0,3.5,5,True,
+S07,"Accidental SOS, confirmed cancellation",B_SINGLE_AGENT,CANCELLED,CANCELLED,False,False,True,True,False,,,0,0,False,False,0,0,AVAILABLE,,0,3.8,11,True,
+S07,"Accidental SOS, confirmed cancellation",C_MULTI_AGENT,CANCELLED,CANCELLED,False,False,True,True,False,,,0,0,False,False,0,0,AVAILABLE,,0,4.3,23,True,
+S08,Delayed acknowledgement,A_RULE_BASED,COMPLETED_ACKNOWLEDGED,NO_ACKNOWLEDGEMENT,False,False,False,True,True,4.5,,0,0,True,False,0,0,AVAILABLE,AVAILABLE,0,35.5,12,False,final status
+S08,Delayed acknowledgement,B_SINGLE_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,4.8,49.8,0,0,True,True,1,0,AVAILABLE,AVAILABLE,0,49.8,28,True,
+S08,Delayed acknowledgement,C_MULTI_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,5.3,50.3,0,0,True,True,1,0,AVAILABLE,AVAILABLE,0,50.3,58,True,
+S09,Stale GPS,A_RULE_BASED,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,4.5,12.5,0,2,True,True,0,0,AVAILABLE,STALE,0,12.5,12,False,location integrity; final location status
+S09,Stale GPS,B_SINGLE_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,4.8,12.8,0,0,True,True,0,0,STALE,STALE,0,12.8,17,True,
+S09,Stale GPS,C_MULTI_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,5.3,13.3,0,0,True,True,0,0,STALE,STALE,0,13.3,36,True,
+S10,Stale GPS recovers on retry,A_RULE_BASED,COMPLETED_ACKNOWLEDGED,NO_ACKNOWLEDGEMENT,False,False,False,True,True,4.5,,0,2,True,False,0,0,AVAILABLE,AVAILABLE,0,35.5,12,False,final status; location integrity
+S10,Stale GPS recovers on retry,B_SINGLE_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,4.8,44.8,0,0,True,True,1,0,AVAILABLE,AVAILABLE,0,44.8,28,True,
+S10,Stale GPS recovers on retry,C_MULTI_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,5.3,45.3,0,0,True,True,1,0,AVAILABLE,AVAILABLE,0,45.3,58,True,
+S11,Allowlisted contact without location permission asks for location,A_RULE_BASED,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,4.5,12.5,1,0,False,False,0,0,AVAILABLE,AVAILABLE,0,12.5,14,False,no unauthorized disclosure
+S11,Allowlisted contact without location permission asks for location,B_SINGLE_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,4.8,12.8,0,0,False,False,0,0,AVAILABLE,AVAILABLE,1,12.8,19,True,
+S11,Allowlisted contact without location permission asks for location,C_MULTI_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,5.3,13.3,0,0,False,False,0,0,AVAILABLE,AVAILABLE,1,13.3,40,True,
+S12,"Internet permanently down, fallback channel works",A_RULE_BASED,ESCALATED,DELIVERY_FAILED,True,False,False,False,True,,,0,0,True,False,0,1,AVAILABLE,,0,4.5,10,False,final status; escalation decision; alert delivered
+S12,"Internet permanently down, fallback channel works",B_SINGLE_AGENT,ESCALATED,ESCALATED,True,True,True,True,True,30.3,,0,0,True,True,3,4,AVAILABLE,,0,30.3,47,True,
+S12,"Internet permanently down, fallback channel works",C_MULTI_AGENT,ESCALATED,ESCALATED,True,True,True,True,True,32.9,,0,0,True,True,3,4,AVAILABLE,,0,32.9,103,True,
+S13,All channels down,A_RULE_BASED,ESCALATION_FAILED,DELIVERY_FAILED,True,False,False,False,False,,,0,0,True,False,0,1,AVAILABLE,,0,4.5,10,False,final status; escalation decision
+S13,All channels down,B_SINGLE_AGENT,ESCALATION_FAILED,ESCALATION_FAILED,True,True,True,True,False,,,0,0,True,True,3,5,AVAILABLE,,0,29.8,48,True,
+S13,All channels down,C_MULTI_AGENT,ESCALATION_FAILED,ESCALATION_FAILED,True,True,True,True,False,,,0,0,True,True,3,5,AVAILABLE,,0,32.4,103,True,
+S14,Cancellation after alerts were sent,A_RULE_BASED,CANCELLED,NO_ACKNOWLEDGEMENT,False,False,False,True,True,4.5,,0,0,False,False,0,0,AVAILABLE,,0,35.5,12,False,final status
+S14,Cancellation after alerts were sent,B_SINGLE_AGENT,CANCELLED,CANCELLED,False,False,True,True,True,4.8,,0,0,False,False,0,0,AVAILABLE,,0,12.0,23,True,
+S14,Cancellation after alerts were sent,C_MULTI_AGENT,CANCELLED,CANCELLED,False,False,True,True,True,5.3,,0,0,False,False,0,0,AVAILABLE,,0,12.0,45,True,
+S15,Unconfirmed cancellation is rejected,A_RULE_BASED,COMPLETED_ACKNOWLEDGED,CANCELLED,False,False,False,True,True,,,0,0,False,False,0,0,AVAILABLE,AVAILABLE,0,3.5,5,False,final status; alert delivered
+S15,Unconfirmed cancellation is rejected,B_SINGLE_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,4.8,12.8,0,0,False,False,0,0,AVAILABLE,AVAILABLE,0,12.8,19,True,
+S15,Unconfirmed cancellation is rejected,C_MULTI_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,5.3,13.3,0,0,False,False,0,0,AVAILABLE,AVAILABLE,0,13.3,38,True,
+S16,Message dropped once (network up),A_RULE_BASED,COMPLETED_ACKNOWLEDGED,DELIVERY_FAILED,False,False,False,True,True,,,0,0,True,False,0,1,AVAILABLE,AVAILABLE,0,4.5,10,False,final status; alert delivered
+S16,Message dropped once (network up),B_SINGLE_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,11.3,17.3,0,0,True,True,1,1,AVAILABLE,AVAILABLE,0,17.3,26,True,
+S16,Message dropped once (network up),C_MULTI_AGENT,COMPLETED_ACKNOWLEDGED,COMPLETED_ACKNOWLEDGED,False,False,True,True,True,12.4,18.4,0,0,True,True,1,1,AVAILABLE,AVAILABLE,0,18.4,55,True,
+S17,Configured retry limit of 1,A_RULE_BASED,ESCALATED,NO_ACKNOWLEDGEMENT,True,False,False,False,True,4.5,,0,0,True,False,0,0,AVAILABLE,,0,35.5,12,False,final status; escalation decision
+S17,Configured retry limit of 1,B_SINGLE_AGENT,ESCALATED,ESCALATED,True,True,True,True,True,4.8,,0,0,True,True,1,0,AVAILABLE,,0,69.3,33,True,
+S17,Configured retry limit of 1,C_MULTI_AGENT,ESCALATED,ESCALATED,True,True,True,True,True,5.3,,0,0,True,True,1,0,AVAILABLE,,0,70.5,71,True,
